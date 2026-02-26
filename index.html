@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinica Dentară Dr. Constantinescu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --green: #75B38A;
+            --green-mid: #8AC79D;
+            --cyan: #B2E0EB;
+            --lime: #C8E2AC;
+            --bg: #F7F9F8;
+            --text: #2E3A35;
+            --text-soft: #6B7B74;
+            
+            /* Promo Bar Variables & Safe Area */
+            --promo-height: 40px;
+            --promo-safe-top: env(safe-area-inset-top, 0px);
+            --promo-total: calc(var(--promo-height) + var(--promo-safe-top));
+            
+            /* Nav height */
+            --nav-h: 80px;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Outfit', sans-serif; 
+            padding-top: calc(var(--promo-total) + var(--nav-h)); 
+            -webkit-font-smoothing: antialiased; 
+            overflow-x: hidden; 
+        }
+
+        /* ── PROMO BAR (safe-area) ── */
+        .promo-bar{
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 9999;
+            background: #FDE047;
+            color: #422006;
+            
+            /* IMPORTANT: înălțimea reală include safe-area */
+            height: var(--promo-total);
+            padding-top: var(--promo-safe-top);
+            
+            box-sizing: border-box;
+            font-size: 13.5px;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(0,0,0,.08);
+        }
+
+        .promo-container{
+            height: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .promo-desktop{
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .promo-text{ white-space: nowrap; }
+        .promo-text a{
+            color: #854d0e;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .promo-text a:hover{ color:#a16207; }
+
+        .promo-btn{
+            background:#ca8a04;
+            color:#fff;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .25s, background .25s;
+            white-space: nowrap;
+        }
+        .promo-btn:hover{
+            background:#a16207;
+            transform: scale(1.05);
+        }
+
+        /* Mobile layout */
+        .promo-mobile{
+            display: none;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .promo-mobile .truncate{
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .promo-mobile .no-wrap{ white-space: nowrap; flex-shrink: 0; }
+        .promo-mobile a{
+            color:#854d0e;
+            font-weight: 700;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px){
+            .promo-desktop{ display:none; }
+            .promo-mobile{ display:flex; }
+        }
+
+        /* ── NAV: move under promo total ── */
+        nav {
+            position: fixed;
+            top: var(--promo-total);
+            left: 0;
+            width: 100%;
+            height: var(--nav-h);
+            z-index: 500;
+            background: rgba(247,249,248,.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(117,179,138,.15);
+        }
+        .nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { width: 40px; height: 40px; object-fit: contain; display: block; }
+        .logo-text .top { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--green); font-weight: 600; line-height: 1; }
+        .logo-text .sub { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--text-soft); font-weight: 500; margin-top: 3px; }
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+        .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); text-decoration: none; transition: color .25s; }
+        .nav-links a:hover { color: var(--green); }
+        .nav-cta { background: var(--green); color: #fff; padding: 12px 24px; border-radius: 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: all .25s; }
+        .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+        .nav-ham { display: none; background: none; border: none; font-size: 24px; color: var(--green); cursor: pointer; line-height: 1; }
+
+        /* ── MOBILE MENU ── */
+        .mobile-menu {
+            display: none; position: fixed; top: calc(var(--promo-total) + var(--nav-h)); left: 0; width: 100%;
+            background: #fff; z-index: 490; border-bottom: 2px solid var(--green);
+            box-shadow: 0 10px 40px rgba(0,0,0,.12);
+            transform: translateY(-110%); transition: transform .35s ease;
+        }
+        .mobile-menu.open { transform: translateY(0); }
+        .mobile-menu ul { list-style: none; padding: 16px 0; }
+        .mobile-menu ul li a { display: block; padding: 16px 24px; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(117,179,138,.1); transition: all .2s; }
+        .mobile-menu ul li:last-child a { border-bottom: none; }
+        .mobile-menu ul li a:hover { color: var(--green); background: rgba(117,179,138,.05); padding-left: 32px; }
+        .mobile-menu .mob-cta { margin: 16px 24px 24px; display: block; background: var(--green); color: #fff; text-align: center; padding: 16px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background .25s; }
+        .mobile-menu .mob-cta:hover { background: var(--green-mid); }
+
+        /* ── HERO ── */
+        /* Desktop: 2-col grid using grid-template-areas */
+        .hero {
+            max-width: 1280px; margin: 0 auto; padding: 60px 40px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            grid-template-areas: "htitle himg" "hcta himg";
+            gap: 0 0;
+            align-items: start;
+            position: relative; min-height: 88vh;
+        }
+        .hero::before { content: ''; position: absolute; top: -20px; right: -60px; width: 55%; height: 110%; background: var(--cyan); opacity: .22; border-radius: 60% 40% 50% 40% / 50% 60% 40% 50%; z-index: 0; pointer-events: none; }
+        .hero-title { grid-area: htitle; position: relative; z-index: 1; padding-right: 60px; padding-top: 40px; }
+        .hero-cta-block { grid-area: hcta; position: relative; z-index: 1; padding-right: 60px; }
+        .hero-img-col { grid-area: himg; position: relative; z-index: 1; align-self: center; }
+
+        .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(52px, 6vw, 90px); line-height: 1.0; font-weight: 300; color: var(--text); margin-bottom: 32px; }
+        .hero h1 em { font-style: italic; color: var(--green); }
+        .hero h1 strong { font-weight: 600; }
+        .hero-desc { font-size: 17px; line-height: 1.75; color: var(--text-soft); max-width: 460px; margin-bottom: 48px; padding-left: 20px; border-left: 3px solid var(--lime); }
+        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary { background: var(--green); color: #fff; padding: 16px 32px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: all .3s; box-shadow: 0 8px 30px rgba(117,179,138,.4); }
+        .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+        .btn-outline { display: flex; align-items: center; gap: 10px; border: 2px solid var(--green); color: var(--green); padding: 14px 28px; border-radius: 10px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: all .3s; }
+        .btn-outline:hover { background: var(--green); color: #fff; }
+        .hero-stats { display: flex; gap: 40px; margin-top: 64px; padding-top: 40px; border-top: 1px solid rgba(117,179,138,.2); }
+        .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 600; color: var(--green); line-height: 1; }
+        .stat-label { font-size: 12px; color: var(--text-soft); font-weight: 500; margin-top: 6px; }
+
+        /* Hero image */
+        .hero-img-wrap { position: relative; width: 100%; aspect-ratio: 4/5; }
+        .hero-img-main { width: 90%; height: 100%; object-fit: cover; border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; display: block; margin-left: auto; box-shadow: 0 30px 80px rgba(46,58,53,.18); }
+        .hero-badge { position: absolute; bottom: 60px; left: 0; background: #fff; padding: 20px 24px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.1); border-left: 4px solid var(--green); max-width: 240px; animation: floatUp 4s ease-in-out infinite; }
+        .hero-badge .stars { color: var(--lime); font-size: 12px; margin-bottom: 8px; }
+        .hero-badge p { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--text); line-height: 1.4; }
+        .hero-dot { position: absolute; top: 30px; right: -10px; width: 120px; height: 120px; border-radius: 50%; border: 2px dashed rgba(117,179,138,.4); animation: spinSlow 20s linear infinite; }
+
+        @keyframes floatUp { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+        @keyframes spinSlow { to{transform:rotate(360deg);} }
+
+        /* ── SECTION SHARED ── */
+        section { 
+            overflow: hidden; 
+            scroll-margin-top: calc(var(--promo-total) + var(--nav-h) + 14px); 
+        }
+        .section-label { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--green); margin-bottom: 20px; }
+        .section-label::before { content: ''; width: 28px; height: 2px; background: var(--green); }
+        h2.display { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 4.5vw, 68px); font-weight: 400; line-height: 1.1; color: var(--text); }
+        h2.display em { font-style: italic; color: var(--green); }
+
+        /* ── ABOUT ── */
+        .about { background: #fff; padding: 100px 0; }
+        .about-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-img-col { position: relative; }
+        .about-img-main { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 30px; display: block; box-shadow: 0 20px 60px rgba(46,58,53,.12); }
+        .about-img-accent { position: absolute; width: 55%; aspect-ratio: 1; object-fit: cover; border-radius: 24px; bottom: -30px; right: -30px; border: 6px solid #fff; box-shadow: 0 15px 50px rgba(0,0,0,.12); }
+        .about-pill { position: absolute; top: 40px; left: -20px; background: var(--green); color: #fff; padding: 14px 24px; border-radius: 100px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px rgba(117,179,138,.4); }
+        .about-text { padding-left: 20px; }
+        .about-text p { font-size: 17px; line-height: 1.8; color: var(--text-soft); margin-bottom: 24px; }
+        .about-feats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+        .feat-card { background: var(--bg); border-radius: 16px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; border: 1px solid rgba(117,179,138,.15); transition: all .3s; }
+        .feat-card:hover { background: var(--cyan); border-color: transparent; transform: translateY(-2px); }
+        .feat-icon { width: 44px; height: 44px; background: var(--green); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; flex-shrink: 0; }
+        .feat-card h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .feat-card p { font-size: 13px; color: var(--text-soft); line-height: 1.5; }
+
+        /* ── SERVICES ── */
+        .services { padding: 100px 0; background: var(--bg); position: relative; }
+        .services-blob { position: absolute; bottom: -80px; right: -100px; width: 500px; height: 500px; background: var(--lime); opacity: .25; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; z-index: 0; }
+        .services-head { max-width: 1280px; margin: 0 auto 60px; padding: 0 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .services-grid { max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; position: relative; z-index: 1; }
+        .serv-card { background: #fff; border-radius: 24px; padding: 36px 28px; border: 1px solid rgba(117,179,138,.12); transition: all .4s; position: relative; overflow: hidden; }
+        .serv-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+        .serv-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(117,179,138,.18); }
+        .serv-card:hover::before { transform: scaleX(1); }
+        .serv-icon-wrap { width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg,var(--cyan),var(--lime)); display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--green); margin-bottom: 24px; }
+        .serv-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: var(--text); margin-bottom: 14px; line-height: 1.2; }
+        .serv-card p { font-size: 14px; line-height: 1.7; color: var(--text-soft); }
+
+        /* ── TEAM ── */
+        .team { background: #fff; padding: 100px 0; }
+        .team-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+        .team-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+        .team-card { position: relative; }
+        .team-img-wrap { width: 100%; aspect-ratio: 3/4; border-radius: 24px; overflow: hidden; position: relative; margin-bottom: 24px; }
+        .team-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .team-card:hover .team-img-wrap img { transform: scale(1.05); }
+        .team-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(46,58,53,.5) 0%, transparent 60%); opacity: 0; transition: opacity .4s; }
+        .team-card:hover .team-img-overlay { opacity: 1; }
+        .team-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+        .team-role { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--green-mid); padding-left: 12px; border-left: 2px solid var(--green-mid); }
+        .team-num { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; background: rgba(255,255,255,.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--green); }
+
+        /* ── REVIEWS ── */
+        .reviews { background: var(--green); padding: 100px 0; position: relative; overflow: hidden; }
+        .reviews-blob { position: absolute; top: -100px; left: -100px; width: 600px; height: 600px; background: var(--green-mid); opacity: .25; border-radius: 60% 40% 55% 45% / 40% 55% 45% 60%; }
+        .reviews-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+        .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        .reviews-head h2 { color: #fff; }
+        .reviews-head .section-label { color: var(--lime); }
+        .reviews-head .section-label::before { background: var(--lime); }
+        .reviews-deco { display: flex; gap: 8px; align-items: center; }
+        .reviews-deco span { display: block; height: 6px; border-radius: 3px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+        .rev-card { background: rgba(255,255,255,.12); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.2); border-radius: 24px; padding: 36px; transition: all .3s; }
+        .rev-card:hover { background: rgba(255,255,255,.2); transform: translateY(-4px); }
+        .rev-quote { width: 40px; height: 40px; background: var(--green-mid); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; margin-bottom: 24px; }
+        .rev-card p { font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.65; color: rgba(255,255,255,.9); margin-bottom: 28px; font-style: italic; }
+        .rev-author { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+
+        /* ── CONTACT ── */
+        /* FIX: padding on the outer wrapper, NOT on contact-inner */
+        .contact { padding: 100px 40px; background: var(--bg); }
+        .contact-inner {
+            max-width: 1280px; margin: 0 auto;
+            display: grid; grid-template-columns: 5fr 7fr;
+            background: #fff; border-radius: 32px;
+            overflow: hidden; box-shadow: 0 20px 80px rgba(46,58,53,.08);
+        }
+        .contact-left { background: var(--green); padding: 60px 50px; color: #fff; position: relative; overflow: hidden; }
+        .contact-left::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 280px; height: 280px; background: var(--green-mid); opacity: .35; border-radius: 50%; pointer-events: none; }
+        .contact-left h3 { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 400; line-height: 1.15; margin-bottom: 48px; position: relative; z-index: 1; }
+        .contact-info { display: flex; flex-direction: column; gap: 32px; position: relative; z-index: 1; }
+        .info-item { display: flex; gap: 18px; align-items: flex-start; }
+        .info-icon { width: 46px; height: 46px; border: 2px solid rgba(255,255,255,.3); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .info-item h4 { font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); margin-bottom: 6px; }
+        .info-item p, .info-item a { font-size: 15px; color: rgba(255,255,255,.88); line-height: 1.6; text-decoration: none; }
+        .info-item a.phone { font-size: 22px; font-weight: 600; color: #fff; }
+        .schedule-row { display: flex; justify-content: space-between; font-size: 14px; color: rgba(255,255,255,.8); padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); gap: 12px; }
+        .schedule-row:last-child { border-bottom: none; color: var(--lime); font-weight: 600; }
+        .contact-map { margin-top: 28px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,.2); }
+        .contact-right { padding: 60px 50px; background: #fff; }
+        .contact-right h3 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 400; color: var(--text); margin-bottom: 10px; }
+        .contact-right > p { font-size: 15px; color: var(--text-soft); margin-bottom: 40px; }
+        .form-group { margin-bottom: 22px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }
+        label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+        input, select, textarea { width: 100%; background: var(--bg); border: 2px solid transparent; border-radius: 12px; padding: 16px 18px; font-size: 15px; font-family: 'Outfit', sans-serif; color: var(--text); outline: none; transition: all .3s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 4px rgba(117,179,138,.12); }
+        textarea { resize: none; }
+        .btn-submit { width: 100%; background: var(--green); color: #fff; border: none; padding: 18px; border-radius: 12px; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: all .3s; box-shadow: 0 8px 30px rgba(117,179,138,.35); font-family: 'Outfit', sans-serif; margin-top: 10px; }
+        .btn-submit:hover { background: var(--green-mid); transform: translateY(-2px); }
+
+        /* ── FOOTER ── */
+        footer { background: #fff; padding: 70px 0 0; border-top: 1px solid rgba(117,179,138,.15); }
+        .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 40px 50px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+        .footer-brand p { font-size: 14px; color: var(--text-soft); line-height: 1.8; margin: 20px 0 28px; max-width: 320px; }
+        .social-row { display: flex; gap: 12px; }
+        .social-btn { width: 44px; height: 44px; border-radius: 12px; border: 2px solid rgba(117,179,138,.3); display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 18px; text-decoration: none; transition: all .3s; }
+        .social-btn:hover { background: var(--green); color: #fff; border-color: var(--green); }
+        footer h4 { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--text); margin-bottom: 24px; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-links a { font-size: 14px; color: var(--text-soft); text-decoration: none; display: flex; align-items: center; gap: 8px; transition: color .25s; }
+        .footer-links a:hover { color: var(--green); }
+        .footer-links a i { font-size: 10px; color: var(--green-mid); }
+        .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .footer-contact-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--text-soft); }
+        .footer-contact-list i { color: var(--green); margin-top: 2px; width: 16px; }
+        .footer-contact-list a { color: var(--text-soft); text-decoration: none; }
+        .footer-contact-list a:hover { color: var(--green); }
+        .footer-bottom { border-top: 1px solid rgba(117,179,138,.12); padding: 20px 40px; max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-soft); }
+        .footer-bottom a { color: var(--text-soft); text-decoration: none; }
+        .footer-bottom a:hover { color: var(--green); }
+        .crafted { display: inline-flex; align-items: center; gap: 6px; }
+        .crafted img { height: 16px; opacity: .65; transition: opacity .2s; }
+        .crafted:hover img { opacity: 1; }
+
+        /* ── FLOATING WHATSAPP BUTTON ── */
+        .wa-float{
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9000;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.40);
+            transition: transform .25s ease, filter .25s ease;
+            text-decoration: none;
+        }
+        .wa-float:hover{
+            transform: scale(1.1);
+            filter: brightness(0.98);
+        }
+        .wa-float svg{
+            width: 32px;
+            height: 32px;
+            display: block;
+            color: #fff;
+        }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: .1s; }
+        .reveal-delay-2 { transition-delay: .2s; }
+        .reveal-delay-3 { transition-delay: .3s; }
+
+        /* ── DOT NAV (mobile) ── */
+        .scroll-wrap { position: relative; padding-bottom: 8px; }
+        .dot-nav { display: none; justify-content: center; gap: 8px; margin-top: 20px; }
+        .dot-nav button { width: 10px; height: 10px; border-radius: 50%; border: none; background: rgba(117,179,138,.3); cursor: pointer; padding: 0; transition: all .3s; }
+        .dot-nav button.active { background: var(--green); width: 26px; border-radius: 4px; }
+        .reviews .dot-nav button { background: rgba(255,255,255,.3); }
+        .reviews .dot-nav button.active { background: var(--lime); width: 26px; border-radius: 4px; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .about-inner { grid-template-columns: 1fr; gap: 40px; }
+            .about-img-col { display: none; }
+            .about-text { padding-left: 0; }
+            .contact { padding: 80px 24px; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --nav-h: 70px; }
+            body { padding-top: calc(var(--promo-total) + var(--nav-h)); }
+            .nav-inner { padding: 0 20px; }
+            .nav-links, .nav-cta { display: none; }
+            .nav-ham { display: block; }
+            .mobile-menu { display: block; }
+
+            /* ── Hero mobile: flex column, image between title and CTA ── */
+            .hero {
+                display: flex; flex-direction: column;
+                padding: 28px 20px 48px;
+                min-height: auto; gap: 0;
+            }
+            .hero::before { display: none; }
+            .hero-title { padding-right: 0; padding-top: 0; order: 1; }
+            .hero-img-col { order: 2; margin: 28px 0 0; }
+            .hero-cta-block { order: 3; padding-right: 0; margin-top: 28px; }
+            /* Hide desktop desc on mobile (no room), show inline or skip */
+            .hero-desc { display: none; }
+
+            /* Image on mobile: rectangular, full width */
+            .hero-img-wrap { aspect-ratio: 4/3; }
+            .hero-img-main { width: 100%; border-radius: 20px; margin-left: 0; }
+            .hero-dot { display: none; }
+            .hero-badge { bottom: -12px; left: 12px; padding: 14px 18px; max-width: 200px; }
+            .hero-badge p { font-size: 13px; }
+
+            .hero-stats { gap: 20px; margin-top: 36px; padding-top: 24px; }
+            .stat-num { font-size: 32px; }
+
+            /* ── Services: 1 card per screen, snap scroll ── */
+            .services { padding: 60px 0; }
+            .services-head { flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 20px; }
+            .services-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 4px 20px 8px;
+                max-width: 100%;
+                gap: 16px;
+                scroll-padding-left: 20px;
+                scroll-padding-right: 20px;
+                align-items: flex-start;
+            }
+            .services-grid::-webkit-scrollbar { display: none; }
+            .serv-card {
+                flex: 0 0 100%;
+                scroll-snap-align: start;
+                max-width: 100%;
+            }
+            .services-grid::after {
+                content: "";
+                flex: 0 0 20px;
+            }
+
+            /* ── Team: 1 card per screen ── */
+            .team { padding: 60px 0; }
+            .team-inner { padding: 0; }
+            .team-head { padding: 0 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
+            .team-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 4px 20px 8px;
+                gap: 16px;
+                scroll-padding-left: 20px;
+                scroll-padding-right: 20px;
+                align-items: flex-start;
+            }
+            .team-grid::-webkit-scrollbar { display: none; }
+            .team-card {
+                flex: 0 0 100%;
+                scroll-snap-align: start;
+                max-width: 100%;
+            }
+            .team-grid::after {
+                content: "";
+                flex: 0 0 20px;
+            }
+
+            /* ── Reviews: 1 card per screen ── */
+            .reviews { padding: 60px 0; }
+            .reviews-inner { padding: 0; }
+            .reviews-head { padding: 0 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
+            .reviews-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x proximity;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 4px 20px 8px;
+                gap: 16px;
+                scroll-padding-left: 20px;
+                scroll-padding-right: 20px;
+                align-items: flex-start;
+            }
+            .reviews-grid::-webkit-scrollbar { display: none; }
+            .rev-card {
+                flex: 0 0 100%;
+                scroll-snap-align: start;
+                max-width: 100%;
+            }
+            .reviews-grid::after {
+                content: "";
+                flex: 0 0 20px;
+            }
+
+            /* Scroll wrap improvements */
+            .scroll-wrap {
+                padding-bottom: 32px;
+            }
+
+            /* ── Contact mobile: full width green panel ── */
+            .contact { padding: 0; }
+            .contact-inner { grid-template-columns: 1fr; border-radius: 0; box-shadow: none; background: transparent; }
+            .contact-left { padding: 52px 24px; border-radius: 0; }
+            .contact-right { padding: 44px 24px; background: #fff; border-radius: 0; }
+            .form-grid { grid-template-columns: 1fr; gap: 0; }
+
+            /* About */
+            .about { padding: 60px 0; }
+            .about-inner { padding: 0 20px; }
+
+            /* Footer */
+            .footer-inner { grid-template-columns: 1fr; gap: 36px; padding: 0 20px 40px; }
+            .footer-bottom { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+        }
+
+        @media (max-width: 480px) {
+            .about-feats { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; }
+            .btn-primary, .btn-outline { text-align: center; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PROMO -->
+<div class="promo-bar">
+    <div class="promo-container">
+        <div class="promo-desktop">
+            <span class="promo-text">
+                Concept demo • Conținut orientativ • Dezvoltat de sky.ro •
+                <a href="mailto:dan.trifan@sky.ro">dan.trifan@sky.ro</a> •
+                <a href="tel:+40720088880">+4 0720 088 880</a>
+            </span>
+            <a href="https://wa.me/40720088880" target="_blank" rel="noopener noreferrer" class="promo-btn">
+                WhatsApp
+            </a>
+        </div>
+
+        <div class="promo-mobile">
+            <div class="truncate">Concept demo</div>
+            <div class="no-wrap">Dezvoltat de sky.ro</div>
+            <a href="tel:+40720088880">+4 0720 088 880</a>
+        </div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">
+            <img src="logo.png" alt="Logo Dr. Constantinescu" class="logo-img">
+            <div class="logo-text">
+                <div class="top">Dr. Constantinescu</div>
+                <div class="sub">Clinica Dentara</div>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#despre">Despre noi</a></li>
+            <li><a href="#servicii">Servicii</a></li>
+            <li><a href="#echipa">Echipă</a></li>
+            <li><a href="#recenzii">Pacienți</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Programează o vizită</a>
+        <button class="nav-ham" id="hamBtn" aria-label="Deschide meniu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <ul>
+        <li><a href="#despre" class="mob-link">Despre noi</a></li>
+        <li><a href="#servicii" class="mob-link">Servicii</a></li>
+        <li><a href="#echipa" class="mob-link">Echipă</a></li>
+        <li><a href="#recenzii" class="mob-link">Pacienți</a></li>
+    </ul>
+    <a href="#contact" class="mob-cta mob-link">Programează o vizită</a>
+</div>
+
+<!-- HERO -->
+<!-- Three separate blocks so we can reorder on mobile via flex -->
+<header class="hero">
+    <div class="hero-title">
+        <h1>
+            Grijă deplină<br>
+            pentru <em>zâmbetul</em><br>
+            <strong>tău.</strong>
+        </h1>
+    </div>
+
+    <div class="hero-img-col">
+        <div class="hero-dot"></div>
+        <div class="hero-img-wrap">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pacient fericit" class="hero-img-main">
+            <div class="hero-badge">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Prima dată când merg la dentist cu zâmbetul pe buze."</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-cta-block">
+        <p class="hero-desc">Descoperă o experiență stomatologică în care frica dispare. Îmbinăm expertiza medicilor noștri cu un mediu calm, curat și complet lipsit de durere.</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Stabilește o vizită</a>
+            <a href="tel:0241542277" class="btn-outline"><i class="fa-solid fa-phone"></i> 0241 542 277</a>
+        </div>
+        <div class="hero-stats">
+            <div><div class="stat-num">12+</div><div class="stat-label">Ani de experiență</div></div>
+            <div><div class="stat-num">3k+</div><div class="stat-label">Pacienți fericiți</div></div>
+            <div><div class="stat-num">4.9</div><div class="stat-label">Rating Google</div></div>
+        </div>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="despre" class="about">
+    <div class="about-inner">
+        <div class="about-img-col reveal">
+            <div class="about-pill">Constanța, din 2012</div>
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Clinică" class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pacient" class="about-img-accent">
+        </div>
+        <div class="about-text reveal reveal-delay-2">
+            <div class="section-label">Despre Noi</div>
+            <h2 class="display">Sănătatea ta dentară, în <em>mâini sigure.</em></h2>
+            <div style="width:60px;height:3px;background:var(--lime);margin:24px 0 32px;border-radius:2px;"></div>
+            <p>Suntem aici să te ascultăm înainte să te tratăm. Înțelegem că fiecare pacient este diferit, de aceea luăm lucrurile pas cu pas, explicând fiecare etapă a tratamentului tău.</p>
+            <p>Folosim protocoale medicale stricte și tehnologie modernă pentru a ne asigura că fiecare vizită este rapidă, igienică și confortabilă.</p>
+            <div class="about-feats">
+                <div class="feat-card"><div class="feat-icon"><i class="fa-regular fa-face-smile"></i></div><div><h4>Fără durere</h4><p>Tratamente moderne minim invazive.</p></div></div>
+                <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-users"></i></div><div><h4>Echipă empatică</h4><p>Personal pregătit să te asculte.</p></div></div>
+                <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-microscope"></i></div><div><h4>Tehnologie modernă</h4><p>Echipamente de ultimă generație.</p></div></div>
+                <div class="feat-card"><div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div><div><h4>Igienă strictă</h4><p>Protocoale certificate de sterilizare.</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicii" class="services">
+    <div class="services-blob"></div>
+    <div class="services-head reveal">
+        <div>
+            <div class="section-label">Servicii</div>
+            <h2 class="display">Cum te putem <em>ajuta?</em></h2>
+        </div>
+        <p style="max-width:320px;font-size:15px;color:var(--text-soft);line-height:1.7;">Acoperim toate nevoile stomatologice ale familiei tale, într-un singur loc.</p>
+    </div>
+    <div class="scroll-wrap">
+        <div class="services-grid" id="servGrid">
+            <div class="serv-card reveal"><div class="serv-icon-wrap"><i class="fa-solid fa-tooth"></i></div><h3>Implantologie</h3><p>Înlocuirea dinților lipsă prin soluții sigure, minim invazive, cu aspect complet natural. Redobândește funcția și estetica zâmbetului tău.</p></div>
+            <div class="serv-card reveal reveal-delay-1"><div class="serv-icon-wrap"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Estetică Dentară</h3><p>Fațete ceramice, albire profesională și tratamente minim invazive pentru un zâmbet plin de încredere, adaptat trăsăturilor tale.</p></div>
+            <div class="serv-card reveal reveal-delay-2"><div class="serv-icon-wrap"><i class="fa-solid fa-microscope"></i></div><h3>Endodonție</h3><p>Tratamente de canal lipsite de durere, realizate cu precizia microscopului pentru a salva și păstra dintele tău natural pe termen lung.</p></div>
+            <div class="serv-card reveal reveal-delay-3"><div class="serv-icon-wrap"><i class="fa-regular fa-face-laugh-beam"></i></div><h3>Ortodonție</h3><p>Aparate dentare clasice sau gutiere transparente pentru alinierea corectă a dinților, dedicate atât copiilor cât și adulților.</p></div>
+        </div>
+        <div class="dot-nav" id="servDots"></div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section id="echipa" class="team">
+    <div class="team-inner">
+        <div class="team-head reveal">
+            <div>
+                <div class="section-label">Echipă</div>
+                <h2 class="display">Medicii care au <em>grijă de tine</em></h2>
+            </div>
+            <p style="max-width:300px;font-size:15px;color:var(--text-soft);line-height:1.7;">O echipă pasionată, pregătită să îți ofere cele mai bune soluții.</p>
+        </div>
+        <div class="scroll-wrap">
+            <div class="team-grid" id="teamGrid">
+                <div class="team-card reveal"><div class="team-img-wrap"><span class="team-num">01</span><img src="dentist1.JPG" alt="Dr. Constantinescu"><div class="team-img-overlay"></div></div><h4>Dr. Andrei Constantinescu</h4><p class="team-role">Chirurgie & Implantologie</p></div>
+                <div class="team-card reveal reveal-delay-1"><div class="team-img-wrap"><span class="team-num">02</span><img src="dentist2.jpg" alt="Dr. Ionescu"><div class="team-img-overlay"></div></div><h4>Dr. Elena Ionescu</h4><p class="team-role">Endodonție la microscop</p></div>
+                <div class="team-card reveal reveal-delay-2"><div class="team-img-wrap"><span class="team-num">03</span><img src="dentist3.jpg" alt="Dr. Popa"><div class="team-img-overlay"></div></div><h4>Dr. Mihai Popa</h4><p class="team-role">Ortodonție</p></div>
+            </div>
+            <div class="dot-nav" id="teamDots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="recenzii" class="reviews">
+    <div class="reviews-blob"></div>
+    <div class="reviews-inner">
+        <div class="reviews-head reveal">
+            <div>
+                <div class="section-label">Pacienți</div>
+                <h2 class="display" style="color:#fff;">Ce spun pacienții <em style="color:var(--lime);">noștri</em></h2>
+            </div>
+            <div class="reviews-deco">
+                <span style="width:48px;background:var(--lime);"></span>
+                <span style="width:16px;background:var(--cyan);"></span>
+                <span style="width:8px;background:rgba(255,255,255,.3);"></span>
+            </div>
+        </div>
+        <div class="scroll-wrap">
+            <div class="reviews-grid" id="revGrid">
+                <div class="rev-card reveal"><div class="rev-quote"><i class="fa-solid fa-quote-left"></i></div><p>"O echipă minunată! Am venit cu inima strânsă pentru o extracție, dar medicii m-au calmat imediat. Totul a decurs fără absolut nicio durere. Vă mulțumesc pentru răbdare!"</p><div class="rev-author">— Cătălin M.</div></div>
+                <div class="rev-card reveal reveal-delay-1"><div class="rev-quote"><i class="fa-solid fa-quote-left"></i></div><p>"Cel mai curat și primitor cabinet din Constanța. Mi-au explicat exact ce problemă am și pașii pe care trebuie să îi urmăm. Am recăpătat încrederea să zâmbesc."</p><div class="rev-author">— Roxana P.</div></div>
+                <div class="rev-card reveal reveal-delay-2"><div class="rev-quote"><i class="fa-solid fa-quote-left"></i></div><p>"Fetița mea așteaptă cu nerăbdare vizita la domnul doctor. Știu cum să comunice cu cei mici și fac totul să pară o joacă. Servicii de nota 10."</p><div class="rev-author">— Elena S.</div></div>
+            </div>
+            <div class="dot-nav" id="revDots"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <div class="contact-inner">
+        <div class="contact-left">
+            <h3>Suntem aici<br>pentru tine</h3>
+            <div class="contact-info">
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div><h4>Locație</h4><p>Bloc H10, Bulevardul 1 Mai nr. 3,<br>sc. C, ap. 75, 900123 Constanța</p></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div><h4>Telefon / Urgențe</h4><a href="tel:0241542277" class="phone">0241 542 277</a></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div>
+                        <h4>Program de lucru</h4>
+                        <div class="schedule-row"><span>Luni – Vineri</span><span>08:00 – 20:00</span></div>
+                        <div class="schedule-row"><span>Sâmbătă – Duminică</span><span>Închis</span></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:12px;">Harta clinicii</h4>
+                    <div class="contact-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2720.3809681335374!2d28.634271899999998!3d44.16606720000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40bae5cf2d1da5a3%3A0xef510d1c126ce292!2sDR.%20CONSTANTINESCU!5e1!3m2!1sen!2sro!4v1772095502708!5m2!1sen!2sro" width="100%" height="180" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="contact-right">
+            <h3>Solicită o programare</h3>
+            <p>Ne poți scrie oricând, iar colegele de la recepție te vor contacta telefonic în cel mai scurt timp.</p>
+            <form>
+                <div class="form-grid">
+                    <div><label>Nume complet</label><input type="text" placeholder="Ion Popescu"></div>
+                    <div><label>Telefon</label><input type="tel" placeholder="07xx xxx xxx"></div>
+                </div>
+                <div class="form-group">
+                    <label>Tipul programării</label>
+                    <select>
+                        <option>Selectează serviciul dorit</option>
+                        <option>Consult / Durere / Urgență</option>
+                        <option>Doresc un implant dentar</option>
+                        <option>Doresc aparat dentar (Ortodonție)</option>
+                        <option>Estetică / Albire / Fațete</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Alte detalii</label>
+                    <textarea rows="4" placeholder="Descrie-ne mai pe scurt situația ta..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Trimite Solicitarea</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Logo Dr. Constantinescu" class="logo-img">
+                <div class="logo-text">
+                    <div class="top">Dr. Constantinescu</div>
+                    <div class="sub">Clinica Dentara</div>
+                </div>
+            </a>
+            <p>Zâmbete sănătoase, construite cu grijă și răbdare în inima orașului Constanța.</p>
+            <div class="social-row">
+                <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4>Meniu Rapid</h4>
+            <ul class="footer-links">
+                <li><a href="#despre"><i class="fa-solid fa-chevron-right"></i> Despre Clinica Noastră</a></li>
+                <li><a href="#servicii"><i class="fa-solid fa-chevron-right"></i> Servicii Stomatologice</a></li>
+                <li><a href="#echipa"><i class="fa-solid fa-chevron-right"></i> Echipa Medicală</a></li>
+                <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Politică de Confidențialitate</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <ul class="footer-contact-list">
+                <li><i class="fa-solid fa-location-dot"></i> Bulevardul 1 Mai nr. 3, Constanța</li>
+                <li><i class="fa-solid fa-phone"></i><a href="tel:0241542277">0241 542 277</a></li>
+                <li><i class="fa-regular fa-clock"></i> L-V: 08:00 – 20:00</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Clinica Dr. Constantinescu. Toate drepturile rezervate.</p>
+        <a href="https://sky.ro" target="_blank" class="crafted">
+            Crafted in the clouds by <img src="skyro.png" alt="sky.ro">
+        </a>
+    </div>
+</footer>
+
+<a href="https://wa.me/40720088880"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat pe WhatsApp"
+   class="wa-float">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+    // ── Scroll reveal ──
+    const revObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    // ── Mobile hamburger menu ──
+    const hamBtn = document.getElementById('hamBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamIcon = hamBtn.querySelector('i');
+
+    hamBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+
+    // Close menu on link click
+    document.querySelectorAll('.mob-link').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            hamIcon.className = 'fa-solid fa-bars';
+        });
+    });
+
+    // ── Carousel dot nav ──
+    function setupCarousel(gridId, dotsId) {
+        const grid = document.getElementById(gridId);
+        const wrap = document.getElementById(dotsId);
+        if (!grid || !wrap) return;
+
+        // cards = elementele din container (ex: .serv-card / .team-card / .rev-card)
+        const cards = Array.from(grid.children).filter(el => el.nodeType === 1);
+        if (!cards.length) return;
+
+        wrap.innerHTML = "";
+
+        // create dots
+        cards.forEach((_, i) => {
+            const btn = document.createElement('button');
+            if (i === 0) btn.classList.add('active');
+            btn.setAttribute('aria-label', `Slide ${i + 1}`);
+            btn.addEventListener('click', () => {
+                const left = cards[i].offsetLeft;
+                grid.scrollTo({ left, behavior: 'smooth' });
+            });
+            wrap.appendChild(btn);
+        });
+
+        const dots = Array.from(wrap.querySelectorAll('button'));
+
+        // update active dot based on which card is closest to left edge
+        const setActive = () => {
+            const left = grid.scrollLeft;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+
+            cards.forEach((card, i) => {
+                const dist = Math.abs(card.offsetLeft - left);
+                if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+            });
+
+            dots.forEach((d, i) => d.classList.toggle('active', i === bestIdx));
+        };
+
+        let ticking = false;
+        grid.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                setActive();
+                ticking = false;
+            });
+        }, { passive: true });
+
+        // recalc on resize (dacă se schimbă lățimea)
+        window.addEventListener('resize', () => setActive(), { passive: true });
+
+        // initial
+        setActive();
+
+        // show dots only if there's scroll
+        const canScroll = grid.scrollWidth > grid.clientWidth + 2;
+        wrap.style.display = canScroll ? 'flex' : 'none';
+    }
+
+    function initDots() {
+        if (window.innerWidth <= 768) {
+            setupCarousel('servGrid', 'servDots');
+            setupCarousel('teamGrid', 'teamDots');
+            setupCarousel('revGrid',  'revDots');
+        } else {
+            // optional: ascunde dots pe desktop
+            ['servDots','teamDots','revDots'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = '';
+            });
+        }
+    }
+    initDots();
+    window.addEventListener('resize', initDots, { passive: true });
+</script>
+</body>
+</html>
