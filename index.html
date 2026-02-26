@@ -498,6 +498,15 @@
                 flex: 0 0 20px;
             }
 
+            /* Disable reveal animation inside horizontal carousels (mobile) */
+            #servGrid .reveal,
+            #teamGrid .reveal,
+            #revGrid .reveal{
+              opacity: 1 !important;
+              transform: none !important;
+              transition: none !important;
+            }
+
             /* Scroll wrap improvements */
             .scroll-wrap {
                 padding-bottom: 32px;
